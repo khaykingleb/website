@@ -14,7 +14,7 @@ import { Providers } from "@/app/providers";
 const SITE_URL = "https://khaykingleb.com";
 const SITE_NAME = "Gleb Khaykin";
 const SITE_DESCRIPTION =
-  "Platform engineer at Together AI in Amsterdam, working on distributed ML infrastructure. Writing about systems, GPUs, and the operational side of ML.";
+  "Personal site of Gleb Khaykin, a staff engineer at Together AI who builds the infrastructure for LLM fine-tuning and reinforcement learning.";
 const LINK_PREVIEW_IMAGE = {
   url: "/the-ancient-of-days.jpg",
   alt: "The Ancient of Days by William Blake",
@@ -29,9 +29,7 @@ const personJsonLd = {
   "url": SITE_URL,
   "image": `${SITE_URL}/avatar.webp`,
   "email": "khaykingleb@gmail.com",
-  "jobTitle": "Senior Platform Engineer",
-  "description":
-    "Platform engineer at Together AI in Amsterdam, building distributed ML training and inference infrastructure — RL fine-tuning, multi-cluster GPU scheduling, and observability.",
+  "jobTitle": "Staff Platform Engineer",
   "worksFor": {
     "@type": "Organization",
     "name": "Together AI",
