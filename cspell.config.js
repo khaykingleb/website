@@ -47,5 +47,6 @@ export default {
     "justfile",
     "atrule",
     "ofetch",
+    "AgBlox",
   ],
 };
