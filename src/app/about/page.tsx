@@ -96,71 +96,67 @@ export default function AboutPage() {
             `}
           >
             <Avatar />
-            <div className="flex flex-col gap-3">
-              <div>
-                <p
-                  className={`
-                    flex items-center justify-center gap-x-0.5 text-sm
-                    whitespace-nowrap text-base-content/75
-                    lg:justify-start
-                  `}
-                >
-                  <span>Infrastructure</span>
-                  <span
-                    aria-hidden="true"
-                    className="translate-y-px text-base-content/25"
-                  >
-                    /
-                  </span>
-                  <span>Platform</span>
-                  <span
-                    aria-hidden="true"
-                    className="translate-y-px text-base-content/25"
-                  >
-                    /
-                  </span>
-                  <span>Research</span>
-                </p>
-                <p
-                  className={`
-                    mt-1 text-center text-sm text-base-content/55
-                    lg:text-left
-                  `}
-                >
-                  Amsterdam, The Netherlands
-                </p>
-              </div>
-
-              <ul
+            <div>
+              <p
                 className={`
-                  flex items-center justify-center gap-2 pb-2
-                  text-base-content/40
+                  flex items-center justify-center gap-x-0.5 text-sm
+                  whitespace-nowrap text-base-content/75
                   lg:justify-start
                 `}
               >
-                {socials.map(({ href, label, Icon }) => (
-                  <li key={href}>
-                    <a
-                      href={href}
-                      target={href.startsWith("mailto:") ? undefined : "_blank"}
-                      rel={
-                        href.startsWith("mailto:")
-                          ? undefined
-                          : "noopener noreferrer"
-                      }
-                      aria-label={label}
-                      title={label}
-                      className={`
-                        block transition-colors
-                        hover:text-base-content
-                      `}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                <span>Infrastructure</span>
+                <span
+                  aria-hidden="true"
+                  className="translate-y-px text-base-content/25"
+                >
+                  /
+                </span>
+                <span>Training</span>
+                <span
+                  aria-hidden="true"
+                  className="translate-y-px text-base-content/25"
+                >
+                  /
+                </span>
+                <span>Inference</span>
+              </p>
+              <p
+                className={`
+                  mt-1 text-center text-sm text-base-content/55
+                  lg:text-left
+                `}
+              >
+                Amsterdam, The Netherlands
+              </p>
             </div>
+            <ul
+              className={`
+                flex items-center justify-center gap-2 pb-2 text-base-content/40
+                lg:justify-start
+              `}
+            >
+              {socials.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={
+                      href.startsWith("mailto:")
+                        ? undefined
+                        : "noopener noreferrer"
+                    }
+                    aria-label={label}
+                    title={label}
+                    className={`
+                      block transition-colors
+                      hover:text-base-content
+                    `}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </aside>
 
           <article
@@ -172,7 +168,7 @@ export default function AboutPage() {
             `}
           >
             <p>
-              Hey, I&apos;m Gleb, a platform engineer at{" "}
+              Hey, I&apos;m Gleb, a staff platform engineer at{" "}
               <a
                 href="https://www.together.ai"
                 target="_blank"
@@ -181,14 +177,23 @@ export default function AboutPage() {
               >
                 Together AI
               </a>
-              , where I&apos;m build&shy;ing infra&shy;structure and tooling for
-              post-train&shy;ing of open-source LLMs at scale in areas like
-              fine-tun&shy;ing, reinforce&shy;ment learning, eval&shy;uation,
-              and quan&shy;tization.
+              . I build infrastructure and tooling for our post-training
+              services, and I led the design and implementation of the newest
+              one,{" "}
+              <a
+                href="https://www.together.ai/blog/together-post-training"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={proseLink}
+              >
+                Together Post-Training
+              </a>
+              .
             </p>
             <p>
-              Before this, I worked remotely for two SF-based AI startups. The
-              first was{" "}
+              Before that, I spent a few years at startups doing whatever it
+              took to get ML into production: a speech backend for consumer iOS
+              and Android apps at{" "}
               <a
                 href="https://mlventures.ai/"
                 target="_blank"
@@ -197,14 +202,25 @@ export default function AboutPage() {
               >
                 Myna Labs
               </a>{" "}
-              (founder created{" "}
+              and a hybrid AI platform at{" "}
+              <a
+                href="https://agblox.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={proseLink}
+              >
+                AgBlox
+              </a>
+              , where I started out as a data scientist in the final year of my
+              bachelor&apos;s. Myna Labs came from the founder of the two
+              startups behind Snapchat&apos;s{" "}
               <a
                 href="https://en.wikipedia.org/wiki/Looksery"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={proseLink}
               >
-                Snap Lenses
+                Lenses
               </a>{" "}
               and{" "}
               <a
@@ -215,26 +231,30 @@ export default function AboutPage() {
               >
                 Cameos
               </a>
-              ), where I worked on speech syn&shy;thesis. At the second, I built
-              an AI platform covering meeting trans&shy;cription and a
-              vision-LLM parser for finance docu&shy;ments. The role was
-              similar: platform, MLOps, DevOps, and whatever else was needed to
-              ship.
+              .
             </p>
             <p>
-              Earlier, I studied Com&shy;puter Science and Finance at the
-              National Research Uni&shy;versity{" "}
+              I studied{" "}
               <a
-                href="https://www.hse.ru/en/"
+                href="https://cs.hse.ru/en/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={proseLink}
               >
-                &quot;Higher School of Economics&quot;
+                Computer Science
               </a>{" "}
-              in Moscow. While there, I also spent two years TA&apos;ing
-              Prob&shy;ability, Sta&shy;tistics, and Machine Learn&shy;ing
-              courses for the stu&shy;dents, while picking up{" "}
+              and{" "}
+              <a
+                href="https://economics.hse.ru/en/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={proseLink}
+              >
+                Finance
+              </a>{" "}
+              at the Higher School of Economics in Moscow. While there, I also
+              spent two years as a teaching assistant for probability,
+              statistics, and machine learning courses, and passed{" "}
               <a
                 href="https://www.cfainstitute.org/"
                 target="_blank"
@@ -243,19 +263,17 @@ export default function AboutPage() {
               >
                 CFA Level I
               </a>{" "}
-              certi&shy;fication along the way (I still keep an active interest
-              in quan&shy;titative finance and port&shy;folio manage&shy;ment,
-              to be frank).
+              along the way. I still keep an active interest in quantitative
+              finance and portfolio management.
             </p>
             <p>
               Here, I{" "}
               <Link href="/writing" className={proseLink}>
                 write
               </Link>{" "}
-              when I figure out some&shy;thing worth keeping or sharing for the
-              broader audi&shy;ence to see. It&apos;s usually about systems,
-              infra&shy;structure, and tech&shy;nical rabbit holes from my work.
-              Though, it might not always be about that!
+              when I figure out something worth keeping or sharing. It&apos;s
+              usually about systems, infrastructure, and technical rabbit holes
+              from my work, though not always!
             </p>
           </article>
         </main>
