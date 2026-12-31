@@ -14,10 +14,13 @@ import { Providers } from "@/app/providers";
 const SITE_URL = "https://khaykingleb.com";
 const SITE_NAME = "Gleb Khaykin";
 const SITE_DESCRIPTION =
-  "Personal site of Gleb Khaykin, a staff engineer at Together AI who builds the infrastructure for LLM fine-tuning and reinforcement learning.";
+  "Staff platform engineer at Together AI, building ML infrastructure for " +
+  "training and inference.";
 const LINK_PREVIEW_IMAGE = {
-  url: "/the-ancient-of-days.jpg",
-  alt: "The Ancient of Days by William Blake",
+  url: "/avatar-studio.webp",
+  width: 1100,
+  height: 1100,
+  alt: "Portrait of Gleb Khaykin",
 };
 
 const personJsonLd = {
@@ -27,7 +30,7 @@ const personJsonLd = {
   "givenName": "Gleb",
   "familyName": "Khaykin",
   "url": SITE_URL,
-  "image": `${SITE_URL}/avatar.webp`,
+  "image": `${SITE_URL}/avatar-studio.webp`,
   "email": "khaykingleb@gmail.com",
   "jobTitle": "Staff Platform Engineer",
   "worksFor": {
@@ -135,7 +138,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     creator: "@khaykingleb",
