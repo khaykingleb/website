@@ -20,7 +20,7 @@ export const Avatar = () => {
       `}
     >
       <Image
-        src="/avatar.webp"
+        src="/avatar-studio.webp"
         alt="Gleb Khaykin"
         fill
         sizes="(min-width: 640px) 216px, 160px"

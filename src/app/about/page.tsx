@@ -9,7 +9,14 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 
 const ABOUT_DESCRIPTION =
-  "Background, current work at Together AI, education, and ways to reach me.";
+  "Staff platform engineer at Together AI, building ML infrastructure for " +
+  "training and inference. Background, education, and how to reach me.";
+const LINK_PREVIEW_IMAGE = {
+  url: "/avatar-studio.webp",
+  width: 1100,
+  height: 1100,
+  alt: "Portrait of Gleb Khaykin",
+};
 
 export const metadata: Metadata = {
   title: "About",
@@ -22,13 +29,13 @@ export const metadata: Metadata = {
     description: ABOUT_DESCRIPTION,
     type: "profile",
     url: "https://khaykingleb.com/about",
-    images: ["/the-ancient-of-days.jpg"],
+    images: [LINK_PREVIEW_IMAGE],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "About — Gleb Khaykin",
     description: ABOUT_DESCRIPTION,
-    images: ["/the-ancient-of-days.jpg"],
+    images: [LINK_PREVIEW_IMAGE],
   },
 };
 
