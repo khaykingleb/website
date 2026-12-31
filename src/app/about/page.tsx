@@ -48,16 +48,6 @@ const proseLink = `
 
 const socials = [
   {
-    href: "mailto:khaykingleb@gmail.com",
-    label: "khaykingleb@gmail.com",
-    Icon: ImMail4,
-  },
-  {
-    href: "https://twitter.com/khaykingleb",
-    label: "X",
-    Icon: FaSquareXTwitter,
-  },
-  {
     href: "https://github.com/khaykingleb",
     label: "GitHub",
     Icon: FaGithub,
@@ -68,9 +58,19 @@ const socials = [
     Icon: FaLinkedin,
   },
   {
+    href: "https://twitter.com/khaykingleb",
+    label: "X",
+    Icon: FaSquareXTwitter,
+  },
+  {
     href: "https://t.me/blog_khaykingleb",
     label: "Telegram",
     Icon: FaTelegram,
+  },
+  {
+    href: "mailto:khaykingleb@gmail.com",
+    label: "khaykingleb@gmail.com",
+    Icon: ImMail4,
   },
 ];
 
@@ -133,7 +133,7 @@ export default function AboutPage() {
                   lg:text-left
                 `}
               >
-                Amsterdam, The Netherlands
+                Amsterdam, Netherlands
               </p>
             </div>
             <ul

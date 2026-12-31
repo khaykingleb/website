@@ -39,16 +39,16 @@ export const Carousel = ({ posts }: { posts: Tables<"posts">[] }) => {
           <Link
             href={`/writing/${post.slug}`}
             className={`
-              group flex items-start justify-between gap-4 py-4
-              sm:gap-8 sm:py-5
+              group block py-3
+              sm:py-4
             `}
           >
             <h2
               className={`
-                min-w-0 font-heading text-xl leading-tight font-medium
-                tracking-[-0.01em] text-base-content decoration-base-content/30
-                decoration-1 underline-offset-[6px] transition-[text-decoration]
-                duration-200
+                font-heading text-lg leading-tight font-medium
+                tracking-[-0.01em] text-balance text-base-content
+                decoration-base-content/30 decoration-1 underline-offset-[6px]
+                transition-[text-decoration] duration-200
                 group-hover:underline
                 sm:text-2xl
               `}
@@ -57,21 +57,20 @@ export const Carousel = ({ posts }: { posts: Tables<"posts">[] }) => {
             </h2>
             <div
               className={`
-                flex shrink-0 flex-col gap-0.5 text-right text-xs
-                text-base-content/45
-                sm:gap-1 sm:text-sm
+                mt-1 flex items-baseline gap-4 text-xs text-base-content/45
+                sm:text-sm
               `}
             >
-              <time className="tabular-nums">
-                {formatDate(post.created_at)}
-              </time>
               {post.tags.length > 0 && (
-                <span className="flex flex-wrap justify-end gap-2">
+                <span className="flex flex-wrap gap-x-2 gap-y-0.5">
                   {post.tags.map((tag) => (
                     <span key={tag}>#{tag}</span>
                   ))}
                 </span>
               )}
+              <time className="ml-auto shrink-0 tabular-nums">
+                {formatDate(post.created_at)}
+              </time>
             </div>
           </Link>
         </li>
