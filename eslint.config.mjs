@@ -1,9 +1,9 @@
 import { FlatCompat } from "@eslint/eslintrc";
 import js from "@eslint/js";
+import { globalIgnores } from "eslint/config";
 import jsdocPlugin from "eslint-plugin-jsdoc";
 import simpleImportSortPlugin from "eslint-plugin-simple-import-sort";
 import tsdocPlugin from "eslint-plugin-tsdoc";
-// import betterTailwindcssPlugin from "eslint-plugin-better-tailwindcss";
 
 const compat = new FlatCompat({
   baseDirectory: import.meta.dirname,
@@ -11,7 +11,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  { ignores: ["vendor/**", ".next/**"] },
+  globalIgnores(["vendor/**", ".next/**", "playwright-report/**"]),
   ...compat.extends(
     "next/core-web-vitals",
     "next/typescript",
