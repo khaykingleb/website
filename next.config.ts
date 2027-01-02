@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     ],
   },
   /**
-   * Redirects for old blog posts.
+   * Redirects for old blog posts and for the former About and Writing pages.
    *
    * @returns A promise that resolves to the redirects configuration.
    */
@@ -30,6 +30,17 @@ const nextConfig: NextConfig = {
     {
       source: "/blog/:slug",
       destination: "/writing/:slug",
+      permanent: true,
+    },
+    {
+      source: "/writing",
+      destination: "/",
+      // Browsers cache permanent redirects, which would hide a future list page.
+      permanent: false,
+    },
+    {
+      source: "/about",
+      destination: "/",
       permanent: true,
     },
   ],

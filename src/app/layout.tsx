@@ -103,7 +103,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f7f3e8" },
-    { media: "(prefers-color-scheme: dark)", color: "#13110f" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1918" },
   ],
 };
 
@@ -147,8 +147,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      // For browsers that do not support SVG icons.
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", sizes: "any", type: "image/svg+xml" },
     ],
     apple: "/apple-touch-icon.png",
   },

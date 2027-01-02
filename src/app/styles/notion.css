@@ -1,219 +1,223 @@
-/**
- * This file contains site-specific style overrides for Notion elements from
- * react-notion-x.
+/*
+ * Look of the posts.
  *
- * See https://github.com/NotionX/react-notion-x/blob/master/packages/react-notion-x/src/styles.css
-
- * react-notion-x's goal is to match styling as close as possible to Notion,
- * whereas I'm trying to make it look another way.
+ * The posts are written in Notion. The react-notion-x package turns them into HTML
+ * and brings styles that imitate Notion. This file replaces them with the look of
+ * this site. What is not set here still comes from the package:
+ * https://github.com/NotionX/react-notion-x/blob/master/packages/react-notion-x/src/styles.css
+ *
+ * The rules are inside .notion to win over the ones from the package. CSS prefers
+ * the more specific rule, and ".notion .notion-text" beats ".notion-text".
  */
 
+/* Makes the colors and fonts of global.css available here. */
 @reference "./global.css";
 
 .notion {
-  @apply !bg-[hsl(var(--b1))] !text-[hsl(var(--bc))];
-  --notion-max-width: 100%;
-  font-family: Palatino, "Palatino Linotype", Georgia, serif;
-}
+  /* The same colors and font as the rest of the page. */
+  background: none;
+  color: inherit;
+  font-family: inherit;
 
-.notion-table-of-contents-item,
-.notion-table-of-contents-item-body,
-.notion-table-of-contents a {
-  color: #5d5d5f !important;
-  opacity: 1 !important;
-}
+  /* Highlight of text that you mark with the mouse, as on the other pages.
+     The package for posts brings its own blue, and the one for code brings its own blue.
+     This overrides them. */
+  ::selection,
+  .notion-code ::selection {
+    background-color: var(--color-selection);
+  }
 
-:is([data-theme="dark"], .dark) .notion-table-of-contents-item,
-:is([data-theme="dark"], .dark) .notion-table-of-contents-item-body,
-:is([data-theme="dark"], .dark) .notion-table-of-contents a {
-  color: #b0b0b0 !important;
-}
+  /* As wide as the title, and closer to the date. The "!" is needed, because the
+     package sets this margin with a "!" too. */
+  .notion-page {
+    @apply w-full px-0 lg:mt-8!;
+  }
 
-.notion-asset-caption {
-  @apply text-[hsl(var(--bc))] opacity-70;
-}
-
-.notion-code {
-  @apply !my-3 max-w-full overflow-x-auto rounded-lg border border-base-content/10
-    !bg-base-200/25 !p-3 text-[12px] leading-[1.55]
-    sm:!p-3.5 sm:text-[13px];
-  -webkit-overflow-scrolling: touch;
-  text-size-adjust: 100%;
-  tab-size: 2;
-}
-
-.notion-code pre {
-  @apply !m-0 !bg-transparent !p-0 text-inherit;
-  line-height: inherit;
-}
-
-.notion-code code {
-  @apply font-mono !bg-transparent text-inherit;
-}
-
-.notion-code,
-.notion-code pre,
-.notion-code code,
-.notion-code .token {
-  text-shadow: none;
-}
-
-:is([data-theme="dark"], .dark) .notion-code {
-  @apply border-base-content/15 !bg-base-200/70;
-}
-
-:is([data-theme="dark"], .dark) .notion-code pre,
-:is([data-theme="dark"], .dark) .notion-code code,
-:is([data-theme="dark"], .dark) .notion-code .token {
-  color: var(--color-base-content);
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.comment,
-:is([data-theme="dark"], .dark) .notion-code .token.prolog,
-:is([data-theme="dark"], .dark) .notion-code .token.doctype,
-:is([data-theme="dark"], .dark) .notion-code .token.cdata {
-  color: #9a948a;
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.punctuation,
-:is([data-theme="dark"], .dark) .notion-code .token.operator {
-  color: #c8c1b8;
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.property,
-:is([data-theme="dark"], .dark) .notion-code .token.attr-name,
-:is([data-theme="dark"], .dark) .notion-code .token.variable {
-  color: #e5c07b;
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.string,
-:is([data-theme="dark"], .dark) .notion-code .token.char,
-:is([data-theme="dark"], .dark) .notion-code .token.builtin,
-:is([data-theme="dark"], .dark) .notion-code .token.inserted {
-  color: #98c379;
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.keyword,
-:is([data-theme="dark"], .dark) .notion-code .token.atrule,
-:is([data-theme="dark"], .dark) .notion-code .token.attr-value {
-  color: #d19a66;
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.function,
-:is([data-theme="dark"], .dark) .notion-code .token.class-name {
-  color: #61afef;
-}
-
-:is([data-theme="dark"], .dark) .notion-code .token.boolean,
-:is([data-theme="dark"], .dark) .notion-code .token.number,
-:is([data-theme="dark"], .dark) .notion-code .token.constant,
-:is([data-theme="dark"], .dark) .notion-code .token.symbol {
-  color: #c678dd;
-}
-
-/* Typography & Layout */
-
-.notion-page {
-  @apply !w-full !px-0;
-}
-
-.notion-title {
-  @apply !hidden;
-}
-
-.notion-h1,
-.notion-h2,
-.notion-h3 {
-  @apply !w-full;
-  font-family:
-    var(--font-cormorant), Palatino, "Palatino Linotype", Georgia, serif;
-}
-
-.notion-table-of-contents {
-  @apply !w-full;
-}
-
-.notion-list,
-.notion-text {
-  @apply !w-full;
-}
-
-.notion-h1 {
-  @apply !mt-3 !mb-1 !text-xl !font-medium !tracking-tight sm:!text-2xl
-    md:!text-3xl;
-}
-
-.notion-h2 {
-  @apply !mt-2 !mb-1 !text-lg !font-medium !tracking-tight sm:!text-xl
-    md:!text-2xl;
-}
-
-.notion-h3 {
-  @apply !mt-1 !mb-1 !text-base !font-medium !tracking-tight sm:!text-lg;
-}
-
-.notion-asset-caption {
-  @apply text-center;
-}
-
-.notion-callout {
-  @apply !ml-1;
-}
-
-.notion-list,
-.notion-text {
-  @apply !mt-0 !text-[15px] !leading-[1.55];
-}
-
-.notion-table-of-contents {
-  @apply !mt-0 !text-sm;
-}
-
-.notion-table-of-contents-item {
-  @apply !pl-0;
-}
-
-.notion-text {
-  @apply !text-pretty !hyphens-auto;
-}
-
-@media (max-width: 767px) {
+  /* Hidden, because the post page has its own title and contents list. */
+  .notion-title,
   .notion-table-of-contents {
-    @apply !pl-1 !-mt-2;
+    display: none;
   }
-}
 
-.notion-list {
-  @apply !pl-5;
-}
+  /* Lets the margins of neighbors overlap. The space between two blocks is then
+     the larger of their margins, not the sum. */
+  .notion-page-content-inner,
+  .notion-page-content-inner > .notion-h {
+    display: block;
+  }
 
-:is(ul, ol) > .notion-text {
-  @apply !pl-2;
-}
+  /* Headings. Each has more space above than below, so you can see which text it
+     belongs to. */
+  .notion-h {
+    @apply p-0 font-heading leading-tight tracking-tight;
+  }
 
-@media (min-width: 768px) {
+  .notion-h1 {
+    @apply mt-10 mb-4 text-[26px] sm:mt-14 sm:text-3xl;
+  }
+
+  .notion-h2 {
+    @apply mt-8 mb-3 text-[22px] sm:mt-11 sm:text-2xl;
+  }
+
+  .notion-h3 {
+    @apply mt-7 mb-2 text-xl sm:mt-9;
+  }
+
+  /* Less space when one heading directly follows another. */
+  .notion-h1 + .notion-h2,
+  .notion-h2 + .notion-h3 {
+    @apply mt-5;
+  }
+
+  /* No space above the first heading. It follows the hidden contents list. */
+  .notion-table-of-contents + .notion-h {
+    @apply mt-0;
+  }
+
+  /* Paragraphs and lists, in the same text size as the bio on the home page. */
+  .notion-text,
+  .notion-list {
+    @apply text-base leading-[1.6] sm:text-[17px];
+  }
+
   .notion-text {
-    @apply !pl-0;
+    @apply my-4 p-0 text-pretty;
+  }
+
+  .notion-h + .notion-text {
+    @apply mt-0;
+  }
+
+  .notion-list {
+    @apply my-0 pl-5;
+  }
+
+  /* A list inside a list. The package has a separate rule for it. */
+  .notion-list .notion-list {
+    @apply w-full pl-5;
+  }
+
+  .notion-list li {
+    @apply my-2 px-1 py-0;
+  }
+
+  .notion-list .notion-text {
+    @apply my-1.5 w-full;
+  }
+
+  /* A paragraph that belongs to a list item starts at the text, not at the dot. */
+  .notion-list > .notion-text {
+    @apply pl-2;
+  }
+
+  /* Links look the same as on the home page. */
+  .notion-link {
+    @apply border-base-content/30 opacity-100 transition-colors hover:border-accent/50 hover:text-accent;
+  }
+
+  /* Boxes with an icon that highlight a note. */
+  .notion-callout {
+    @apply my-5 flex;
+
+    .notion-text {
+      @apply my-1.5;
+    }
+
+    .notion-text:first-child {
+      @apply mt-0;
+    }
+
+    .notion-text:last-child {
+      @apply mb-0;
+    }
+  }
+
+  /* Images and audio players, and the small text below them. */
+  .notion-asset-wrapper,
+  .notion-audio {
+    @apply my-5;
+  }
+
+  .notion-asset-caption {
+    @apply mt-2 p-0 text-center text-inherit opacity-70;
+  }
+
+  /* Code blocks. */
+  .notion-code {
+    @apply my-5 max-w-full border border-base-content/10 bg-base-200/25 p-3 sm:p-3.5;
+
+    /* If there is a caption, it moves close to the code. */
+    &:has(+ .notion-asset-caption) {
+      @apply mb-0;
+    }
+
+    & + .notion-asset-caption {
+      @apply mb-5;
+    }
+
+    code {
+      @apply font-mono;
+      text-shadow: none;
+    }
+  }
+
+  /* Code in dark mode. The normal colors are made for a white page. Each block
+     below colors one kind of word, such as comments, strings, or keywords. */
+  [data-theme="dark"] & .notion-code {
+    @apply border-base-content/15 bg-base-200/70;
+
+    code,
+    .token {
+      color: var(--color-base-content);
+    }
+
+    .token:is(.comment, .prolog, .doctype, .cdata) {
+      color: #9a948a;
+    }
+
+    .token:is(.punctuation, .operator) {
+      color: #c8c1b8;
+    }
+
+    .token:is(.property, .attr-name, .variable) {
+      color: #e5c07b;
+    }
+
+    .token:is(.string, .char, .builtin, .inserted) {
+      color: #98c379;
+    }
+
+    .token:is(.keyword, .atrule, .attr-value) {
+      color: #d19a66;
+    }
+
+    .token:is(.function, .class-name) {
+      color: #61afef;
+    }
+
+    .token:is(.boolean, .number, .constant, .symbol) {
+      color: #c678dd;
+    }
   }
 }
 
-/* Only add margin to standalone text blocks, not inside lists or TOC */
-.notion-text:not(.notion-list *):not(.notion-table-of-contents *) {
-  @apply !ml-1;
+/* Images. These rules are outside .notion, because an enlarged image is no longer
+   inside the post.
+
+   Most diagrams have a white background. Blending gives it the color of the light
+   page. An enlarged image must not blend, or the dark overlay would hide it. */
+[data-theme="light"] .medium-zoom-image:not(.medium-zoom-image--opened) {
+  mix-blend-mode: multiply;
 }
 
-@media (max-width: 767px) {
-  .notion-text:not(.notion-list *):not(.notion-table-of-contents *) {
-    @apply !ml-0;
-  }
+/* Slightly darker in dark mode, because white diagrams are too bright there. */
+[data-theme="dark"] .medium-zoom-image {
+  filter: brightness(0.85);
 }
 
-/* Responsible for all the spacing between list items */
-.notion-list li {
-  @apply !p-[3px];
-}
-
-/* Math */
+/* Formulas inside a sentence. This rule is outside .notion, because there it would
+   win over the one for large formulas and change them too. */
 .katex {
   @apply flex items-center justify-center text-sm sm:text-base;
 }

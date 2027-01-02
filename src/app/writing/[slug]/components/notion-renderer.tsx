@@ -41,40 +41,27 @@ const Pdf = dynamic(
 );
 
 /**
- * Rewrites Notion's block IDs to human-readable slugs in the DOM.
- * Also handles initial scroll to hash anchor on page load.
+ * Makes the links to headings readable, and opens the page at the linked heading.
  *
- * @param headerSlugMap - Mapping from block IDs to header slugs.
+ * @param slugByHeadingId - The slug of each heading, by its Notion id without
+ *   dashes.
  */
-function useHeaderSlugRewrites(headerSlugMap: Record<string, string>) {
+function useReadableHeadingLinks(slugByHeadingId: Record<string, string>) {
   useEffect(() => {
-    for (const [blockId, slug] of Object.entries(headerSlugMap)) {
-      const cleanId = blockId.replace(/-/g, "");
-
-      // Update anchor element ID
-      const anchor = document.getElementById(cleanId);
+    // Notion links to headings by id. This turns "#5987cc69..." into "#spectrograms".
+    for (const [headingId, slug] of Object.entries(slugByHeadingId)) {
+      const anchor = document.getElementById(headingId);
       if (anchor?.classList.contains("notion-header-anchor")) {
         anchor.id = slug;
       }
 
-      // Update hash link href
       document
-        .querySelector(`a.notion-hash-link[href="#${cleanId}"]`)
+        .querySelector(`a.notion-hash-link[href="#${headingId}"]`)
         ?.setAttribute("href", `#${slug}`);
     }
 
-    // Update table of contents links
-    for (const item of document.querySelectorAll(
-      ".notion-table-of-contents-item",
-    )) {
-      const href = item.getAttribute("href");
-      if (href?.startsWith("#")) {
-        const slug = headerSlugMap[href.substring(1)];
-        if (slug) item.setAttribute("href", `#${slug}`);
-      }
-    }
-
-    // Scroll to anchor after DOM updates (for direct link navigation)
+    // The browser cannot find the heading on its own, because the page arrives with
+    // the ids from Notion.
     const { hash } = window.location;
     if (hash) {
       setTimeout(() => {
@@ -83,24 +70,25 @@ function useHeaderSlugRewrites(headerSlugMap: Record<string, string>) {
           ?.scrollIntoView({ behavior: "instant" });
       }, 50);
     }
-  }, [headerSlugMap]);
+  }, [slugByHeadingId]);
 }
 
 /**
- * Renders Notion content with human-readable anchor slugs.
+ * Renders a Notion page with readable links to its headings.
  *
  * @param recordMap - The Notion page record map.
- * @param headerSlugMap - Mapping from block IDs to header slugs.
+ * @param slugByHeadingId - The slug of each heading, by its Notion id without
+ *   dashes.
  * @returns The rendered Notion content.
  */
 export default function NotionRendererClient({
   recordMap,
-  headerSlugMap,
+  slugByHeadingId,
 }: {
   recordMap: RecordMap;
-  headerSlugMap: Record<string, string>;
+  slugByHeadingId: Record<string, string>;
 }) {
-  useHeaderSlugRewrites(headerSlugMap);
+  useReadableHeadingLinks(slugByHeadingId);
 
   return (
     <NotionRenderer
@@ -109,8 +97,8 @@ export default function NotionRendererClient({
       disableHeader
       components={{ Code, Collection, Equation, Pdf }}
       mapPageUrl={(pageId) => {
-        const cleanId = pageId.replace(/-/g, "");
-        return `#${headerSlugMap[pageId] ?? headerSlugMap[cleanId] ?? cleanId}`;
+        const headingId = pageId.replace(/-/g, "");
+        return `#${slugByHeadingId[headingId] ?? headingId}`;
       }}
     />
   );

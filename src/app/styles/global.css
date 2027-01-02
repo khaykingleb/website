@@ -1,54 +1,75 @@
 @import "tailwindcss";
 
-@plugin "daisyui" {
-  themes: light, dark;
-}
-
-@plugin "daisyui/theme" {
-  name: "light";
-
-  color-scheme: light;
-
+@theme {
+  /* Background of the page. */
   --color-base-100: #f7f3e8;
+  /* Background of code, and of photos that are still loading. */
   --color-base-200: #efeadb;
-  --color-base-300: #e3dcc8;
+  /* Text. */
   --color-base-content: #1a1a1a;
-}
-
-@plugin "daisyui/theme" {
-  name: "dark";
-
-  color-scheme: dark;
-
-  --color-base-100: #13110f;
-  --color-base-200: #1d1a16;
-  --color-base-300: #2a2620;
-  --color-base-content: #f7f5f0;
-}
-
-@utility font-heading {
-  font-family:
-    var(--font-cormorant), Palatino, "Palatino Linotype", Georgia, serif;
-}
-
-body {
-  font-family: Palatino, "Palatino Linotype", Georgia, serif;
-}
-
-::selection {
-  background-color: color-mix(
+  /* Links and buttons under the pointer. */
+  --color-accent: #d9603a;
+  /* Highlight of marked text. */
+  --color-selection: color-mix(
     in oklab,
     var(--color-base-content) 18%,
     transparent
   );
+
+  --font-heading:
+    var(--font-cormorant), Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+/* Dark mode. It follows the device until the visitor uses the theme button.
+   See providers.tsx. */
+[data-theme="dark"] {
+  --color-base-100: #1c1918;
+  --color-base-200: #262221;
+  --color-base-content: #e6e1d9;
+}
+
+/* Defaults for the whole page. */
+:root {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+/* Text that you mark with the mouse, for example to copy it.
+   Browsers highlight it in blue, which does not fit the warm colors. */
+::selection {
+  background-color: var(--color-selection);
   color: var(--color-base-content);
 }
 
-@layer base {
-  :focus-visible {
-    outline: 2px solid
-      color-mix(in oklab, var(--color-base-content) 55%, transparent);
-    outline-offset: 3px;
-    border-radius: 2px;
+/* Outline around the link or button that you reached with the Tab key. */
+:focus-visible {
+  outline: 2px solid
+    color-mix(in oklab, var(--color-base-content) 55%, transparent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The page behind a full-screen photo must not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Draws the logo on the home page like a pen, stroke by stroke.
+   It depends on the pathLength and the strokeDasharray in logo.tsx. */
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+    /* Hides the stroke until it starts.
+       Otherwise its round end shows as a dot. */
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
   }
 }
