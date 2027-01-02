@@ -48,10 +48,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Read the version of the Supabase CLI from .tool-versions
+        id: supabase-cli
+        run: |
+          version=$(awk '$1 == "supabase-cli" { print $2 }' .tool-versions)
+          echo "version=${version:?is missing in .tool-versions}" >> "$GITHUB_OUTPUT"
+
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: ${{ steps.supabase-cli.outputs.version }}
 
       - name: Link Supabase to Project
         run: supabase link --project-ref $PROJECT_ID
