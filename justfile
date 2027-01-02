@@ -74,6 +74,11 @@ code-format:
     @pnpm format
 
 [group('quality')]
+[doc('Run the end-to-end tests against a production build with fake posts')]
+test: vendor-build
+    @pnpm test
+
+[group('quality')]
 [doc('Update pre-commit hooks to latest versions')]
 pre-commit-update:
     @pre-commit autoupdate

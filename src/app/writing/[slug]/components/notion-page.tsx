@@ -36,6 +36,8 @@ const slugify = (text: string) =>
  */
 async function fetchNotionPage(pageId: string) {
   const notion = new NotionAPI({
+    // Only the tests set this. Without it, the client uses the real Notion API.
+    apiBaseUrl: process.env.NOTION_API_BASE_URL,
     // TODO: Remove after https://github.com/khaykingleb/website/issues/85.
     ofetchOptions: {
       headers: { "User-Agent": "khaykingleb.com" },
