@@ -34,7 +34,6 @@ const eslintConfig = [
     settings: {
       "better-tailwindcss": {
         entryPoint: "src/app/styles/global.css",
-        tailwindConfig: "tailwind.config.js",
       },
     },
     rules: {

@@ -1,4 +1,8 @@
-import Link from "next/link";
+import { Footer } from "@/components/footer";
+import { GrowingBranches } from "@/components/growing-branches";
+import { Logo } from "@/components/logo";
+import { TextLink } from "@/components/text-link";
+import { TwoColumnLayout } from "@/components/two-column-layout";
 
 /**
  * 404 page rendered for routes that don't resolve to a page.
@@ -8,47 +12,37 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col">
-      <main
-        className={`
-          mx-auto flex w-full max-w-[56rem] flex-1 flex-col justify-center px-6
-          sm:px-10
-          xl:px-16
-        `}
-      >
-        <p className="text-sm tracking-wide text-base-content/45 uppercase">
-          404
-        </p>
-        <h1
+      <GrowingBranches />
+      <TwoColumnLayout sideColumn={<Logo />}>
+        {/* The margin is as wide as the side column and the gap next to it.
+            It centers the text on the screen instead of in the main column. */}
+        <main
           className={`
-            mt-2 font-heading text-4xl leading-none font-medium
-            tracking-[-0.02em]
-            sm:text-5xl
+            flex flex-1 flex-col items-center justify-center text-center
+            lg:-ml-70
           `}
         >
-          Page not found
-        </h1>
-        <div
-          className={`
-            mt-4 max-w-[28rem] space-y-2 text-[15px] leading-[1.55]
-            text-base-content/70
-          `}
-        >
-          <p>The link is broken, or the page has moved.</p>
-          <p>
-            <Link
-              href="/"
-              className={`
-                underline decoration-base-content/30 decoration-1
-                underline-offset-[3px] transition-colors
-                hover:decoration-base-content/70
-              `}
-            >
-              Head back home
-            </Link>
-            .
+          <h1
+            className={`
+              font-heading text-[2rem] leading-[1.1] font-medium
+              tracking-[-0.02em]
+              sm:text-4xl sm:leading-[1.1]
+            `}
+          >
+            Page not found
+          </h1>
+          <p
+            className={`
+              mt-4 text-base leading-[1.6] text-balance
+              sm:text-[17px]
+            `}
+          >
+            The link is broken, or the page has moved.{" "}
+            <TextLink href="/">Head back home</TextLink>.
           </p>
-        </div>
-      </main>
+        </main>
+      </TwoColumnLayout>
+      <Footer />
     </div>
   );
 }

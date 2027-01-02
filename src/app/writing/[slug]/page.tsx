@@ -3,38 +3,47 @@ import { Suspense } from "react";
 
 import NotionPage from "@/app/writing/[slug]/components/notion-page";
 import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { Logo } from "@/components/logo";
+import { TwoColumnLayout } from "@/components/two-column-layout";
 import { getPostBySlug } from "@/utils/supabase";
 
+interface PostPageProps {
+  params: Promise<{ slug: string }>;
+}
+
 /**
- * Generate metadata for the blog post.
+ * Format a date as "10 January 2024".
  *
- * @param params - An object containing the slug of the blog post.
- * @returns A promise that resolves to the metadata of the blog post.
+ * @param iso - ISO timestamp string.
+ * @returns The formatted date string.
+ */
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+/**
+ * Prepares what search engines and link previews show for a post.
+ *
+ * @param params - The slug of the post.
+ * @returns The metadata of the post.
  */
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+}: PostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-
-  const publishedTime = new Date(post.created_at).toISOString();
-  const formattedDate = new Date(post.created_at).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-
   const url = `https://khaykingleb.com/writing/${post.slug}`;
-  const description = post.description ?? `Published on ${formattedDate}`;
+  const description =
+    post.description ?? `Published on ${formatDate(post.created_at)}`;
 
   return {
     title: post.title,
     description,
     authors: [{ name: "Gleb Khaykin", url: "https://khaykingleb.com" }],
-    keywords: Array.isArray(post.tags) ? post.tags : undefined,
     alternates: {
       canonical: url,
     },
@@ -43,52 +52,50 @@ export async function generateMetadata({
       url,
       title: post.title,
       description,
-      images: post.image_url ? [post.image_url] : ["/the-ancient-of-days.jpg"],
-      publishedTime,
+      images: [post.image_url],
+      publishedTime: new Date(post.created_at).toISOString(),
       authors: ["Gleb Khaykin"],
-      tags: Array.isArray(post.tags) ? post.tags : undefined,
+      tags: post.tags,
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description,
       creator: "@khaykingleb",
       site: "@khaykingleb",
-      images: post.image_url ? [post.image_url] : ["/the-ancient-of-days.jpg"],
-    },
-    other: {
-      "article:author": "Gleb Khaykin",
-      "article:published_time": publishedTime,
-      "article:tag": Array.isArray(post.tags) ? post.tags.join(", ") : "",
     },
   };
 }
 
 /**
- * Render the blog post page.
+ * Page with one post.
  *
- * @param slug - The slug of the blog post to render.
- * @returns The rendered blog post page.
+ * @param params - The slug of the post.
+ * @returns The post page.
  */
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function PostPage({ params }: PostPageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div
-        className={`
-          mx-auto flex w-full max-w-[56rem] flex-1 flex-col px-6
-          sm:px-10
-          xl:px-16
-        `}
-      >
-        <Header headerName={post.title} backHref="/writing" />
-        <main className="flex flex-1 flex-col">
+      <TwoColumnLayout sideColumn={<Logo />}>
+        {/* Not <main>, because the Notion renderer already adds one. */}
+        <div className="relative flex min-w-0 flex-1 flex-col">
+          <h1
+            className={`
+              font-heading text-[2rem] leading-[1.1] font-medium
+              tracking-[-0.02em] text-balance
+              sm:text-4xl sm:leading-[1.1]
+              lg:-mt-1.25
+            `}
+          >
+            {post.title}
+          </h1>
+          <time
+            dateTime={post.created_at}
+            className="mt-4 text-[15px] text-base-content/60"
+          >
+            {formatDate(post.created_at)}
+          </time>
           <Suspense
             fallback={
               <div
@@ -98,19 +105,10 @@ export default async function BlogPostPage({
               />
             }
           >
-            <h2
-              className={`
-                mt-2 -mb-10 font-heading text-xl font-medium tracking-[-0.01em]
-                sm:mt-4 sm:text-2xl
-                md:text-3xl
-              `}
-            >
-              Contents
-            </h2>
-            <NotionPage page_id={post.notion_page_id} />
+            <NotionPage notionPageId={post.notion_page_id} />
           </Suspense>
-        </main>
-      </div>
+        </div>
+      </TwoColumnLayout>
       <Footer />
     </div>
   );

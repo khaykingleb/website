@@ -1,11 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 
+import { cormorantGaramond } from "@/app/fonts";
+import { Providers } from "@/app/providers";
+import { TextLink } from "@/components/text-link";
+
 /**
- * Top-level error boundary, rendered when an unrecoverable error escapes the
- * app. Replaces the default Next.js error screen with editorial styling.
+ * Page for an error that nothing else caught. It replaces the whole document.
+ *
+ * It uses as few components as possible, because any of them could be the cause
+ * of the error.
  *
  * @param error - The captured error.
  * @param reset - Resets the error boundary and re-renders the segment.
@@ -23,33 +28,28 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en">
+    <html lang="en" className={cormorantGaramond.variable}>
       <body>
-        <div className="flex min-h-screen flex-col">
+        <Providers>
           <main
             className={`
-              mx-auto flex w-full max-w-[56rem] flex-1 flex-col justify-center
-              px-6
-              sm:px-10
-              xl:px-16
+              flex min-h-screen flex-col items-center justify-center px-6
+              text-center
             `}
           >
-            <p className="text-sm tracking-wide text-base-content/45 uppercase">
-              Error
-            </p>
             <h1
               className={`
-                mt-2 font-heading text-4xl leading-none font-medium
+                font-heading text-[2rem] leading-[1.1] font-medium
                 tracking-[-0.02em]
-                sm:text-5xl
+                sm:text-4xl sm:leading-[1.1]
               `}
             >
-              Something broke.
+              Something broke
             </h1>
             <p
               className={`
-                mt-4 max-w-[28rem] text-[15px] leading-[1.55]
-                text-base-content/70
+                mt-4 text-base leading-[1.6] text-balance
+                sm:text-[17px]
               `}
             >
               An unexpected error occurred. Try{" "}
@@ -59,26 +59,15 @@ export default function GlobalError({
                 className={`
                   cursor-pointer underline decoration-base-content/30
                   decoration-1 underline-offset-[3px] transition-colors
-                  hover:decoration-base-content/70
+                  hover:text-accent hover:decoration-accent/50
                 `}
               >
                 reloading
               </button>
-              , or head back{" "}
-              <Link
-                href="/"
-                className={`
-                  underline decoration-base-content/30 decoration-1
-                  underline-offset-[3px] transition-colors
-                  hover:decoration-base-content/70
-                `}
-              >
-                home
-              </Link>
-              .
+              , or head back <TextLink href="/">home</TextLink>.
             </p>
           </main>
-        </div>
+        </Providers>
       </body>
     </html>
   );
